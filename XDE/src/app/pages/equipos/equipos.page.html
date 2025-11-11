@@ -1,0 +1,50 @@
+<ion-header>
+  <ion-toolbar color="tertiary">
+    <ion-title>Equipos Registrados</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <!-- Lista de equipos -->
+  <ion-list *ngIf="equipos.length > 0; else noTeams">
+    <ion-item *ngFor="let e of equipos">
+      <ion-label>
+        <h2><strong>Equipo:</strong> {{ e.nombre }}</h2>
+        <ul style="margin-left: 1rem;">
+          <li *ngFor="let integrante of e.integrantes">
+            {{ integrante.nombre }}
+          </li>
+        </ul>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+  <!-- Mensaje si no hay equipos -->
+  <ng-template #noTeams>
+    <ion-card>
+      <ion-card-content class="ion-text-center">
+        <p>No hay equipos registrados aún.</p>
+      </ion-card-content>
+    </ion-card>
+  </ng-template>
+
+  <!-- Botones de navegación -->
+  <div style="margin-top: 2rem;">
+    <ion-button
+      expand="block"
+      color="tertiary"
+      [routerLink]="['/tabla']"
+      style="margin-bottom: 0.5rem;"
+    >
+      🏆 Ver tabla de equipos
+    </ion-button>
+
+    <ion-button
+      expand="block"
+      color="primary"
+      [routerLink]="['/registro']"
+    >
+      🔙 Volver al registro
+    </ion-button>
+  </div>
+</ion-content>

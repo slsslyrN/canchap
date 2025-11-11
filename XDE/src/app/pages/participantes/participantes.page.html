@@ -1,0 +1,33 @@
+<ion-header>
+  <ion-toolbar color="secondary">
+    <ion-title>Participantes</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-list *ngIf="participantes.length > 0; else noData">
+    <ion-item *ngFor="let p of participantes; let i = index">
+      <ion-label>
+        <h2>{{ p.nombre }} ({{ p.equipo }})</h2>
+        <p>{{ p.correo }} - {{ p.telefono }}</p>
+        <p>Edad: {{ p.edad }} | Género: {{ p.genero }}</p>
+        <p>Discapacidad: {{ p.discapacidad }}</p>
+      </ion-label>
+      <ion-button color="danger" fill="clear" (click)="borrarParticipante(i)">
+        Borrar
+      </ion-button>
+    </ion-item>
+  </ion-list>
+
+  <ng-template #noData>
+    <p>No hay participantes registrados aún.</p>
+  </ng-template>
+
+  <ion-button expand="block" color="primary" routerLink="/registro">
+    Volver al registro
+  </ion-button>
+
+  <ion-button expand="block" color="tertiary" routerLink="/equipos">
+    Ver equipos
+  </ion-button>
+</ion-content>
